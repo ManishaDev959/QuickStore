@@ -55,9 +55,8 @@ Setup Instructions
 
 Clone the repository
 
-git clone <repo-url>
-cd products-react-app
-
+git clone https://github.com/ManishaDev959/QuickStore
+cd QuickStore
 
 Install dependencies
 Make sure you have Node.js 16+ installed.
@@ -65,7 +64,6 @@ npm install
 
 
 Start the development server
-
 npm start
 
 
