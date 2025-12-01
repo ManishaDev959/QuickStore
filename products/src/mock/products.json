@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "name": "iPhone 14",
+    "shortDescription": "Apple smartphone with A15 chip",
+    "fullDescription": "iPhone 14 comes with A15 Bionic chip, 6.1-inch OLED display, dual 12MP cameras, 5G connectivity, and iOS 16.",
+    "price": 75000,
+    "image": "/images/iphone14.png"
+  },
+  {
+    "id": 2,
+    "name": "Samsung Galaxy S22",
+    "shortDescription": "Flagship Android phone with high-end camera",
+    "fullDescription": "Samsung Galaxy S22 features Snapdragon 8 Gen 1, 6.2-inch AMOLED, triple camera setup, 8GB RAM, and Android 12.",
+    "price": 50000,
+    "image": "/images/samsung22.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Sony Headphones WH-1000XM4",
+    "shortDescription": "Noise-cancelling wireless headphones",
+    "fullDescription": "Sony WH-1000XM4 offers industry-leading noise cancellation, 30-hour battery, touch controls, and premium audio quality.",
+    "price": 1500,
+    "image": "/images/sonyheadphones.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Dell XPS 13 Laptop",
+    "shortDescription": "High-performance ultrabook for professionals",
+    "fullDescription": "Dell XPS 13 features Intel Core i7 11th Gen, 16GB RAM, 512GB SSD, 13.4-inch FHD display, Windows 11, and long-lasting battery.",
+    "price": 120000,
+    "image": "/images/laptop.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Apple Watch Series 8",
+    "shortDescription": "Smartwatch with fitness tracking",
+    "fullDescription": "Apple Watch Series 8 comes with ECG monitoring, heart rate tracking, fitness apps, swim-proof design, and seamless iOS integration.",
+    "price": 40000,
+    "image": "/images/applewatch.jpg"
+  },
+  {
+    "id": 6,
+    "name": "GoPro Hero 11",
+    "shortDescription": "Action camera for adventure enthusiasts",
+    "fullDescription": "GoPro Hero 11 offers 5.3K video, HyperSmooth stabilization, waterproof design, and advanced editing features for capturing adventures.",
+    "price": 35000,
+    "image": "/images/goprohero11.jpg"
+  }
+]
