@@ -5,6 +5,7 @@ import productsData from "../mock/products.json";
 export default function Products() {
   const navigate = useNavigate();
   const [products, setProducts] = useState([]);
+  const [sortOption, setSortOption] = useState("");
 
   useEffect(() => {
     setProducts(productsData);
@@ -14,8 +15,35 @@ export default function Products() {
     navigate(`/products/${id}`);
   };
 
+
+  const handleSort = (value) => {
+    setSortOption(value);
+
+    let sortedProducts = [...productsData];
+
+    if (value === "low-high") {
+      sortedProducts.sort((a, b) => a.price - b.price);
+    } else if (value === "high-low") {
+      sortedProducts.sort((a, b) => b.price - a.price);
+    }
+
+    setProducts(sortedProducts);
+  };
+
+
   return (
     <div className="min-h-screen bg-gray-100 p-6">
+      <div className="flex justify-end mb-6">
+        <select
+          value={sortOption}
+          onChange={(e) => handleSort(e.target.value)}
+          className="border border-gray-300 rounded-md px-3 py-2"
+        >
+          <option value="">Sort By Price</option>
+          <option value="low-high">Low → High</option>
+          <option value="high-low">High → Low</option>
+        </select>
+      </div>
       <h1 className="text-3xl font-bold text-center mb-8 text-gray-800">
         Products
       </h1>
