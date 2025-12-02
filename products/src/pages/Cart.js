@@ -3,11 +3,15 @@ import { useNavigate } from "react-router-dom";
 
 export default function Cart() {
   const [cart, setCart] = useState([]);
+  const [savedItems, setSavedItems] = useState([]);
+  const [notification, setNotification] = useState(null);
   const navigate = useNavigate();
 
   useEffect(() => {
     const storedCart = JSON.parse(localStorage.getItem("cart")) || [];
+    const storedSaved = JSON.parse(localStorage.getItem("savedItems")) || [];
     setCart(storedCart);
+    setSavedItems(storedSaved);
   }, []);
 
   const updateQuantity = (index, delta) => {
@@ -24,6 +28,30 @@ export default function Cart() {
     setCart(newCart);
     localStorage.setItem("cart", JSON.stringify(newCart));
   };
+
+  const saveForLater = (index) => {
+    const newCart = [...cart];
+    const item = newCart[index];
+    newCart.splice(index, 1);
+
+    const newSaved = [...savedItems, { ...item }];
+    setCart(newCart);
+    setSavedItems(newSaved);
+
+    localStorage.setItem("cart", JSON.stringify(newCart));
+    localStorage.setItem("savedItems", JSON.stringify(newSaved));
+    showNotification(`${item.name} saved for later`);
+  }
+
+  const showNotification = (message) => {
+    debugger
+    setNotification(message);
+
+    setTimeout(() => {
+      setNotification(null);
+    }, 2000);
+  };
+
 
   const grandTotal = cart.reduce(
     (total, item) => total + item.price * item.quantity,
@@ -44,7 +72,17 @@ export default function Cart() {
     );
 
   return (
-    <div className="min-h-screen bg-gray-100 p-6">
+
+
+    <div className="min-h-screen bg-gray-100 p-6 relative">
+      {notification && (
+        <div className="fixed bottom-6 right-6 z-[99999] animate-fadeIn">
+          <div className="bg-gray-900 text-white px-4 py-3 rounded-lg shadow-lg text-sm">
+            {notification}
+          </div>
+        </div>
+      )}
+
       <h1 className="text-3xl font-bold text-center mb-8 text-gray-800">
         Your Cart
       </h1>
@@ -93,8 +131,18 @@ export default function Cart() {
             >
               Remove
             </button>
+
+            <button
+              onClick={() => saveForLater(index)}
+              className="mt-4 md:mt-0 text-red-600 hover:underline"
+            >
+              Save For Later
+            </button>
           </div>
         ))}
+
+
+
 
         <div className="flex flex-col md:flex-row justify-between items-center mt-6 gap-2 md:gap-4">
           <button
@@ -117,6 +165,8 @@ export default function Cart() {
         </div>
 
       </div>
+
+
     </div>
   );
 }
